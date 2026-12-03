@@ -1,9 +1,10 @@
-package com.scaler.paymentservice.repositories;
+package org.example.paymentservice.repositories;
 
-import com.scaler.paymentservice.models.Payment;
+import org.example.paymentservice.models.Payment;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.Optional;
 import java.util.UUID;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PaymentRepo extends JpaRepository<Payment, UUID> {
 

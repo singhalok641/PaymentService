@@ -1,17 +1,18 @@
-package com.scaler.paymentservice.services;
+package org.example.paymentservice.services;
 
-import com.scaler.paymentservice.dtos.CreatePaymentRequest;
-import com.scaler.paymentservice.gateways.GatewayException;
-import com.scaler.paymentservice.gateways.RazorpayGateway;
-import com.scaler.paymentservice.models.Payment;
-import com.scaler.paymentservice.models.PaymentStatus;
-import com.scaler.paymentservice.repositories.PaymentRepo;
-import java.util.Optional;
-import java.util.UUID;
+import org.example.paymentservice.dtos.CreatePaymentRequest;
+import org.example.paymentservice.gateways.GatewayException;
+import org.example.paymentservice.gateways.RazorpayGateway;
+import org.example.paymentservice.models.Payment;
+import org.example.paymentservice.models.PaymentStatus;
+import org.example.paymentservice.repositories.PaymentRepo;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class PaymentService {
