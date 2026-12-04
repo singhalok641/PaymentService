@@ -1,0 +1,16 @@
+// Where it goes: replaces the method sync in PaymentService
+    public Payment sync(Payment payment) {
+        if (payment.getStatus() != PaymentStatus.PENDING) {
+            return payment;
+        }
+        GatewayState state = gateway.fetchState(payment);
+        if (!apply(payment, state)) {
+            return payment;
+        }
+        try {
+            return repo.save(payment);
+        } catch (ObjectOptimisticLockingFailureException e) {
+            log.info("Payment {} was changed by somebody else first. We read it again.", payment.getId());
+            return repo.findById(payment.getId()).orElseThrow();
+        }
+    }

@@ -1,0 +1,8 @@
+// Where it goes: inside StripeGateway
+    private static GatewayStatus statusOf(Session session) {
+        return switch (session.status()) {
+            case "complete" -> "paid".equals(session.paymentStatus()) ? GatewayStatus.PAID : GatewayStatus.OPEN;
+            case "expired" -> GatewayStatus.EXPIRED;
+            default -> GatewayStatus.OPEN;
+        };
+    }

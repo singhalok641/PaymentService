@@ -1,0 +1,12 @@
+// Where it goes: the whole file PaymentGateway, without the package line
+public interface PaymentGateway {
+
+    // The name that is saved in the payment row: RAZORPAY or STRIPE.
+    String name();
+
+    // Asks the gateway for a payment link for this payment.
+    GatewayLink createLink(Payment payment);
+
+    // Asks the gateway what happened to the link of this payment. The answer is the truth.
+    GatewayState fetchState(Payment payment);
+}

@@ -1,0 +1,12 @@
+// Where it goes: inside StripeWebhookVerifier
+    public boolean matches(String rawBody, String header, Instant now) {
+        Header h = secret.length == 0 ? null : parse(header);
+        if (h == null) {
+            return false;
+        }
+        if (Math.abs(now.getEpochSecond() - h.timestamp()) > toleranceSeconds) {
+            return false;
+        }
+        byte[] expected = Hmac.hex(secret, h.timestamp() + "." + rawBody).getBytes(StandardCharsets.UTF_8);
+        return h.signatures().stream().anyMatch(s -> MessageDigest.isEqual(expected, s.getBytes(StandardCharsets.UTF_8)));
+    }

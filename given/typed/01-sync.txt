@@ -1,0 +1,8 @@
+// Where it goes: inside PaymentService (Part: ask the gateway)
+    public Payment sync(Payment payment) {
+        if (payment.getStatus() != PaymentStatus.PENDING) {
+            return payment;
+        }
+        GatewayState state = gateway.fetchState(payment);
+        return apply(payment, state) ? repo.save(payment) : payment;
+    }

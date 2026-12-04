@@ -1,0 +1,16 @@
+// Where it goes: inside ReconciliationJob
+    @Scheduled(fixedDelayString = "${payment.reconcile.interval}")
+    public void run() {
+        List<Payment> waiting = repo.findByStatusAndCreatedAtBefore(PaymentStatus.PENDING,
+                Instant.now().minus(Duration.ofMinutes(minAgeMinutes)));
+        for (Payment payment : waiting) {
+            try {
+                service.sync(payment);
+            } catch (RuntimeException e) {
+                log.warn("Could not check payment {}: {}", payment.getId(), e.getMessage());
+            }
+        }
+        if (!waiting.isEmpty()) {
+            log.info("Reconciliation: asked the gateway about {} waiting payments", waiting.size());
+        }
+    }

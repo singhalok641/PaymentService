@@ -1,0 +1,6 @@
+
+# The webhook secrets. Each gateway has its own. They come from the environment, as the keys do.
+razorpay.webhook-secret=${RAZORPAY_WEBHOOK_SECRET:}
+stripe.webhook-secret=${STRIPE_WEBHOOK_SECRET:}
+# A Stripe webhook call older than this is refused, so that an old copy cannot be sent again.
+stripe.webhook-tolerance-seconds=300

@@ -1,0 +1,11 @@
+// Where it goes: inside PaymentService
+    public EventOutcome handleEvent(String gateway, GatewayEvent event, String rawBody) {
+        if (events.seen(gateway, event.eventId())) {
+            return EventOutcome.SEEN_BEFORE;
+        }
+        EventOutcome outcome = repo.findByGatewayAndGatewayReference(gateway, event.reference())
+                .map(payment -> syncAfter(event, payment))
+                .orElseGet(() -> unknown(gateway, event));
+        events.remember(gateway, event, rawBody);
+        return outcome;
+    }

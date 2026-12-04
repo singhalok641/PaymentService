@@ -1,0 +1,3 @@
+// Where it goes: one line in the interface PaymentGateway
+    // Checks the signature of a webhook call and reads which event it is. Gives back null for an event that we do not use.
+    GatewayEvent parseEvent(String rawBody, HttpHeaders headers);
